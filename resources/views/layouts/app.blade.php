@@ -8,19 +8,17 @@
 <link rel="preload" as="image" href="/images/bg-aircraft.jpg">
 <style>
   body.login-bg {
-    background: linear-gradient(180deg, #7db3e8 0%, #cfe4f7 55%, #eaf3fb 100%), url('/images/bg-aircraft.jpg') center/cover no-repeat;
-    background-image: url('/images/bg-aircraft.jpg');
-    background-size: cover; background-position: center;
+    background: linear-gradient(rgba(238,243,250,0.45), rgba(238,243,250,0.55)), url('/images/bg-aircraft.jpg') center/cover no-repeat;
     min-height: 100vh;
   }
   body.app-bg { background: #e9edf2; min-height: 100vh; }
-  body.dashboard-bg { background: linear-gradient(rgba(7,28,58,.82), rgba(7,28,58,.86)), url('/images/bg-aircraft.jpg') center/cover no-repeat; min-height: 100vh; }
-  .dash-card { background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-radius: 12px; color: #fff; transition: transform .18s ease, background .18s ease; }
-  a.dash-card:hover, button.dash-card:hover { transform: translateY(-3px); background: rgba(255,255,255,.17); }
-  .dash-card.denied { opacity: .55; cursor: not-allowed; }
+  body.dashboard-bg { background: linear-gradient(rgba(238,243,250,0.45), rgba(238,243,250,0.55)), url('/images/bg-aircraft.jpg') center/cover no-repeat; min-height: 100vh; }
+  .dash-card { background: rgba(255,255,255,0.60); border: 1px solid rgba(255,255,255,0.70); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 8px 32px rgba(10,42,94,0.12); border-radius: 12px; color: #0a2a5e; transition: transform .18s ease, background .18s ease; }
+  a.dash-card:hover, button.dash-card:hover { transform: translateY(-3px); background: rgba(255,255,255,0.78); }
+  .dash-card.denied { opacity: .70; cursor: not-allowed; }
   .dash-card.denied:hover { transform: none; }
   .glass {
-    background: rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.55);
     backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
     border: 1px solid rgba(255,255,255,0.55);
     box-shadow: 0 8px 32px rgba(10,42,94,0.18);
@@ -39,7 +37,7 @@
   @keyframes rise { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
   .rise { animation: rise .25s ease-out both; animation-delay: var(--d, 0ms); }
   @media (prefers-reduced-motion: reduce) { .rise { animation: none; } .glass-card { transition: none; } }
-  .glass-card.selected { background: rgba(255,255,255,0.50); border: 2px solid #0f298f; box-shadow: 0 10px 28px rgba(15,41,143,0.20); }
+  .glass-card.selected { background: rgba(255,255,255,0.65); border: 2px solid #0f298f; box-shadow: 0 10px 28px rgba(15,41,143,0.20); }
   .btn-primary { background: #0f298f; color: #fff; }
   .btn-primary:hover { background: #0c216f; }
   .brand-band { background: #fff; color: #0a2a5e; border-bottom: 1px solid #d7dce3; }

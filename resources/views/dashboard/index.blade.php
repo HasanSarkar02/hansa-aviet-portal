@@ -33,7 +33,7 @@
   ];
 @endphp
 <div class="max-w-4xl mx-auto px-4 pt-10 pb-12">
-  <h1 class="rise text-2xl md:text-3xl font-semibold text-white text-center">Welcome to HANSA Aircraft Services</h1>
+  <h1 class="rise text-2xl md:text-3xl font-semibold text-navy text-center">Welcome to HANSA Aircraft Services</h1>
   <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
     @foreach($cards as $i => [$name, $sub, $url, $denied, $icon])
       @if($url && $url !== 'website')
