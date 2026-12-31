@@ -13,10 +13,10 @@
     min-height: 100vh;
   }
   .glass {
-    background: rgba(255,255,255,0.70);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255,255,255,0.65);
-    box-shadow: 0 8px 32px rgba(10,42,94,0.12);
+    background: rgba(255,255,255,0.35);
+    backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    border: 1px solid rgba(255,255,255,0.55);
+    box-shadow: 0 8px 32px rgba(10,42,94,0.18);
     border-radius: 14px;
   }
   .glass-solid {
@@ -28,7 +28,7 @@
   }
   .glass-card { transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; cursor: pointer; }
   .glass-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(10,42,94,0.20); border-color: #0f298f; }
-  .glass-card.selected { background: rgba(255,255,255,0.88); border: 2px solid #0f298f; box-shadow: 0 10px 28px rgba(15,41,143,0.20); }
+  .glass-card.selected { background: rgba(255,255,255,0.50); border: 2px solid #0f298f; box-shadow: 0 10px 28px rgba(15,41,143,0.20); }
   .btn-primary { background: linear-gradient(90deg, #159a6c, #0f298f); color: #fff; }
   .btn-primary:hover { opacity: .92; }
   .navy { background: #0a2a5e; }
