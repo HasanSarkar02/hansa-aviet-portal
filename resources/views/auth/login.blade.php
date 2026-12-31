@@ -22,7 +22,6 @@
       <button class="btn-primary w-full py-2.5 rounded-lg font-semibold">Login</button>
     </form>
     <p class="text-center text-sm mt-4"><a href="/forgot-password" class="text-brand underline">Forgot Password</a></p>
-    <p class="text-center text-xs text-slate-500 mt-4">Demo login: demo@hansa.aero / demo1234</p>
   </div>
 </div>
 @endsection

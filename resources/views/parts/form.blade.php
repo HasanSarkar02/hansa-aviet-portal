@@ -10,7 +10,7 @@
     @endforeach
     <div><label class="block font-medium mb-1">Certificate 1</label><input type="file" name="certificate1" class="w-full border rounded-lg px-3 py-2 bg-white">@if($row->certificate1)<p class="text-xs text-slate-500 mt-1">Saved: {{ $row->certificate1 }}</p>@endif</div>
     <div><label class="block font-medium mb-1">Certificate 2</label><input type="file" name="certificate2" class="w-full border rounded-lg px-3 py-2 bg-white">@if($row->certificate2)<p class="text-xs text-slate-500 mt-1">Saved: {{ $row->certificate2 }}</p>@endif</div>
-    <p class="sm:col-span-2 text-xs text-slate-500">Demo: only the uploaded file names are stored, files are not saved to disk.</p>
+    <p class="sm:col-span-2 text-xs text-slate-500">Only the uploaded file names are stored, files are not saved to disk.</p>
     <div class="sm:col-span-2"><label class="block font-medium mb-1">Remarks</label><textarea name="remarks" class="w-full border rounded-lg px-3 py-2 bg-white">{{ old('remarks', $row->remarks) }}</textarea></div>
     @if($errors->any())<div class="sm:col-span-2 p-3 rounded bg-red-100 text-red-900">{{ $errors->first() }}</div>@endif
     <div class="sm:col-span-2 flex gap-2"><button class="btn-primary px-5 py-2.5 rounded-lg font-semibold">Save</button><a href="/stations/{{ $station['code'] }}/parts" class="px-5 py-2.5 rounded-lg bg-slate-200 font-semibold">Cancel</a></div>

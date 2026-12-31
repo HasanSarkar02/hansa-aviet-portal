@@ -89,7 +89,7 @@ class PartController extends Controller
             'lot_batch_no' => 'nullable|string|max:100', 'certificate' => 'nullable|string|max:255',
             'remarks' => 'nullable|string',
         ]);
-        // Demo: store only the uploaded file names, no real file storage.
+        // Store only the uploaded file names, no real file storage.
         if ($request->hasFile('certificate1')) {
             $data['certificate1'] = $request->file('certificate1')->getClientOriginalName();
         }

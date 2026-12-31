@@ -10,7 +10,7 @@ class DemoAuth
     public function handle(Request $request, Closure $next)
     {
         if (! session('demo_logged_in')) {
-            return redirect('/')->with('error', 'Please log in to view the demo.');
+            return redirect('/')->with('error', 'Please log in to continue.');
         }
 
         return $next($request);

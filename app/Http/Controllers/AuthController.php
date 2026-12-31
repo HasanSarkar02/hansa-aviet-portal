@@ -29,7 +29,7 @@ class AuthController extends Controller
             return redirect('/stations');
         }
 
-        return back()->withErrors(['email' => 'Invalid demo credentials. Use demo@hansa.aero / demo1234.'])->withInput();
+        return back()->withErrors(['email' => 'Invalid credentials. Please try again.'])->withInput();
     }
 
     public function logout(Request $request)
