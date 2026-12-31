@@ -25,9 +25,22 @@ class ToolController extends Controller
                     ->orWhere('serial_no', 'like', "%$s%")->orWhere('control_no', 'like', "%$s%");
             });
         }
+        $filters = [];
+        $filterable = ['tool_no', 'control_no', 'specification', 'part_description', 'serial_no', 'status', 'application', 'position', 'domain', 'calibration_date', 'due_date', 'periodic_maintenance', 'certificates', 'remarks'];
+        foreach ((array) $request->input('filter', []) as $col => $val) {
+            if (! in_array($col, $filterable, true)) continue;
+            $val = trim((string) $val);
+            if ($val === '' || strtolower($val) === 'all') continue;
+            $filters[$col] = $val;
+            if (str_ends_with($col, '_date')) {
+                $q->whereDate($col, $val);
+            } else {
+                $q->where($col, 'like', "%$val%");
+            }
+        }
         $rows = $q->orderBy('tool_no')->paginate(10)->withQueryString();
 
-        return view('tools.index', ['station' => $station, 'rows' => $rows, 'q' => $request->input('q')]);
+        return view('tools.index', ['station' => $station, 'rows' => $rows, 'q' => $request->input('q'), 'filters' => $filters]);
     }
 
     public function create(string $code)

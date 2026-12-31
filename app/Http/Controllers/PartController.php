@@ -25,9 +25,22 @@ class PartController extends Controller
                     ->orWhere('certificate', 'like', "%$s%");
             });
         }
+        $filters = [];
+        $filterable = ['part_no', 'part_description', 'status', 'actual_qty', 'minimum_qty', 'due_date', 'position', 'serial_no', 'lot_batch_no', 'certificate', 'remarks'];
+        foreach ((array) $request->input('filter', []) as $col => $val) {
+            if (! in_array($col, $filterable, true)) continue;
+            $val = trim((string) $val);
+            if ($val === '' || strtolower($val) === 'all') continue;
+            $filters[$col] = $val;
+            if (str_ends_with($col, '_date')) {
+                $q->whereDate($col, $val);
+            } else {
+                $q->where($col, 'like', "%$val%");
+            }
+        }
         $rows = $q->orderBy('part_no')->paginate(10)->withQueryString();
 
-        return view('parts.index', ['station' => $station, 'rows' => $rows, 'q' => $request->input('q')]);
+        return view('parts.index', ['station' => $station, 'rows' => $rows, 'q' => $request->input('q'), 'filters' => $filters]);
     }
 
     public function create(string $code)

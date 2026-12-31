@@ -25,9 +25,22 @@ class ChemicalController extends Controller
                     ->orWhere('vendor', 'like', "%$s%")->orWhere('lot_batch_no', 'like', "%$s%");
             });
         }
+        $filters = [];
+        $filterable = ['control_no', 'specification', 'part_description', 'status', 'serial_no', 'lot_batch_no', 'applicable', 'quantity', 'use_date', 'vendor', 'position', 'msds'];
+        foreach ((array) $request->input('filter', []) as $col => $val) {
+            if (! in_array($col, $filterable, true)) continue;
+            $val = trim((string) $val);
+            if ($val === '' || strtolower($val) === 'all') continue;
+            $filters[$col] = $val;
+            if (str_ends_with($col, '_date')) {
+                $q->whereDate($col, $val);
+            } else {
+                $q->where($col, 'like', "%$val%");
+            }
+        }
         $rows = $q->orderBy('control_no')->paginate(10)->withQueryString();
 
-        return view('chemicals.index', ['station' => $station, 'rows' => $rows, 'q' => $request->input('q')]);
+        return view('chemicals.index', ['station' => $station, 'rows' => $rows, 'q' => $request->input('q'), 'filters' => $filters]);
     }
 
     public function create(string $code)
