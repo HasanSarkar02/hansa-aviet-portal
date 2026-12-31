@@ -32,6 +32,7 @@
   .glass-card.selected { background: rgba(255,255,255,0.50); border: 2px solid #0f298f; box-shadow: 0 10px 28px rgba(15,41,143,0.20); }
   .btn-primary { background: linear-gradient(90deg, #159a6c, #0f298f); color: #fff; }
   .btn-primary:hover { opacity: .92; }
+  .brand-band { background: linear-gradient(90deg, #159a6c, #0f298f); }
   .navy { background: #0a2a5e; }
   .text-navy { color: #0a2a5e; }
   .text-brand { color: #0f298f; }

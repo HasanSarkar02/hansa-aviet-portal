@@ -15,7 +15,7 @@
   ];
   $filters = $filters ?? [];
 @endphp
-<div class="navy text-white px-3 py-3 flex flex-wrap items-center gap-3">
+<div class="brand-band text-white px-3 py-3 flex flex-wrap items-center gap-3">
   <div class="flex gap-2">
     <a href="/stations/{{ $station['code'] }}/activity/create" class="px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">New Activity</a>
     <a href="/stations/{{ $station['code'] }}/activity/export" class="px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">Export</a>

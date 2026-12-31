@@ -13,7 +13,7 @@
   ];
   $filters = $filters ?? [];
 @endphp
-<div class="navy text-white px-3 py-3 flex flex-wrap items-center gap-3">
+<div class="brand-band text-white px-3 py-3 flex flex-wrap items-center gap-3">
   <div class="flex gap-2">
     <a href="/stations/{{ $station['code'] }}/tools/create" class="px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">New Tool</a>
     <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">Export</button>
