@@ -4,12 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>@yield('title', 'HANSA Aircraft Services PLC — Station Control')</title>
-<script src="https://cdn.tailwindcss.com"></script>
+@vite(['resources/css/app.css', 'resources/js/app.js'])
+<link rel="preload" as="image" href="/images/bg-aircraft.jpg">
 <style>
   body.login-bg {
-    background: linear-gradient(180deg, #7db3e8 0%, #cfe4f7 55%, #eaf3fb 100%), url('/images/bg-aircraft.jpg') center/cover fixed no-repeat;
+    background: linear-gradient(180deg, #7db3e8 0%, #cfe4f7 55%, #eaf3fb 100%), url('/images/bg-aircraft.jpg') center/cover no-repeat;
     background-image: url('/images/bg-aircraft.jpg');
-    background-size: cover; background-position: center; background-attachment: fixed;
+    background-size: cover; background-position: center;
     min-height: 100vh;
   }
   body.app-bg { background: #e9edf2; min-height: 100vh; }

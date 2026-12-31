@@ -4,7 +4,7 @@
 <div class="min-h-[70vh] flex items-center justify-center">
   <div class="glass-solid w-full max-w-md p-8">
     <div class="text-center">
-      <img src="/images/hansa-logo.png" alt="HANSA Aircraft Services PLC logo" class="w-28 h-28 mx-auto rounded-full bg-white object-cover">
+      <img src="/images/hansa-logo-256.png" alt="HANSA Aircraft Services PLC logo" class="w-28 h-28 mx-auto rounded-full bg-white object-cover">
       <h1 class="text-xl font-bold text-navy mt-4">HANSA Aircraft Services PLC</h1>
       <p class="text-sm text-slate-600 mt-1">Please fill in your credentials to login.</p>
     </div>
