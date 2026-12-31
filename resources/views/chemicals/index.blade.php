@@ -12,10 +12,10 @@
   ];
   $filters = $filters ?? [];
 @endphp
-<div class="brand-band text-white px-3 py-3 flex flex-wrap items-center gap-3">
+<div class="brand-band px-3 py-3 flex flex-wrap items-center gap-3">
   <div class="flex gap-2">
-    <a href="/stations/{{ $station['code'] }}/chemicals/create" class="px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">New Chemicals/Consumables</a>
-    <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">Export</button>
+    <a href="/stations/{{ $station['code'] }}/chemicals/create" class="btn-primary px-3 py-1.5 rounded text-xs font-semibold">New Chemicals/Consumables</a>
+    <button type="button" onclick="window.print()" class="btn-primary px-3 py-1.5 rounded text-xs font-semibold">Export</button>
   </div>
   <h1 class="flex-1 text-center text-lg md:text-xl font-bold">Dhaka Station Chemicals/Consumables Control</h1>
   <div class="w-[190px] hidden md:block"></div>
@@ -28,7 +28,7 @@
       <button type="button" onclick="window.print()" class="px-2 py-1 rounded border border-slate-300 bg-slate-50 text-xs">Excel</button>
       <button type="button" onclick="window.print()" class="px-2 py-1 rounded border border-slate-300 bg-slate-50 text-xs">Print</button>
       <label class="text-xs ml-2">Show
-        <select name="per_page" onchange="this.form.submit()" class="border rounded px-1 py-1 text-xs"><option value="10" selected>10</option></select> entries</label>
+        <select name="per_page" onchange="this.form.submit()" class="border rounded px-1 py-1 text-xs">@foreach([10,20,50,100] as $n)<option value="{{ $n }}" @if(($perPage ?? 10) == $n) selected @endif>{{ $n }}</option>@endforeach</select> entries</label>
       @if($q)<input type="hidden" name="q" value="{{ $q }}">@endif
       <div class="ml-auto flex items-center gap-2 text-xs">
         <label>Search:</label>

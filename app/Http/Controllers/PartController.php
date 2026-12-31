@@ -38,9 +38,11 @@ class PartController extends Controller
                 $q->where($col, 'like', "%$val%");
             }
         }
-        $rows = $q->orderBy('part_no')->paginate(10)->withQueryString();
+        $perPage = (int) $request->input('per_page', 10);
+        if (! in_array($perPage, [10, 20, 50, 100], true)) $perPage = 10;
+        $rows = $q->orderBy('part_no')->paginate($perPage)->withQueryString();
 
-        return view('parts.index', ['station' => $station, 'rows' => $rows, 'q' => $request->input('q'), 'filters' => $filters]);
+        return view('parts.index', ['station' => $station, 'rows' => $rows, 'q' => $request->input('q'), 'filters' => $filters, 'perPage' => $perPage]);
     }
 
     public function create(string $code)
