@@ -20,6 +20,11 @@ class StationController extends Controller
         return null;
     }
 
+    public function dashboard()
+    {
+        return view('dashboard.index');
+    }
+
     public function index()
     {
         return view('stations.index', ['stations' => self::stations()]);

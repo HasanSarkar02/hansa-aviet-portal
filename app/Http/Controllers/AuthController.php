@@ -9,7 +9,7 @@ class AuthController extends Controller
     public function showLogin()
     {
         if (session('demo_logged_in')) {
-            return redirect('/stations');
+            return redirect('/dashboard');
         }
 
         return view('auth.login');
@@ -26,7 +26,7 @@ class AuthController extends Controller
             session(['demo_logged_in' => true, 'demo_user' => 'Dhaka Station']);
             $request->session()->regenerate();
 
-            return redirect('/stations');
+            return redirect('/dashboard');
         }
 
         return back()->withErrors(['email' => 'Invalid credentials. Please try again.'])->withInput();

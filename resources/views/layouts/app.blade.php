@@ -14,6 +14,11 @@
     min-height: 100vh;
   }
   body.app-bg { background: #e9edf2; min-height: 100vh; }
+  body.dashboard-bg { background: linear-gradient(rgba(7,28,58,.82), rgba(7,28,58,.86)), url('/images/bg-aircraft.jpg') center/cover no-repeat; min-height: 100vh; }
+  .dash-card { background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-radius: 12px; color: #fff; transition: transform .18s ease, background .18s ease; }
+  a.dash-card:hover, button.dash-card:hover { transform: translateY(-3px); background: rgba(255,255,255,.17); }
+  .dash-card.denied { opacity: .55; cursor: not-allowed; }
+  .dash-card.denied:hover { transform: none; }
   .glass {
     background: rgba(255,255,255,0.35);
     backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
@@ -49,16 +54,21 @@
   table.aviet tbody tr:hover { background: #e8eef7; }
 </style>
 </head>
-<body class="text-slate-800 @hasSection('plain_bg') app-bg @else login-bg @endif">
+@php
+  $bodyBg = 'login-bg';
+  if ($__env->hasSection('dashboard_bg')) $bodyBg = 'dashboard-bg';
+  elseif ($__env->hasSection('plain_bg')) $bodyBg = 'app-bg';
+@endphp
+<body class="text-slate-800 {{ $bodyBg }}">
 @if(session('demo_logged_in'))
 <nav class="navy text-white">
   <div class="w-full px-4 h-16 flex items-center gap-4">
-    <a href="/stations" class="flex items-center gap-2 font-bold whitespace-nowrap">
+    <a href="/dashboard" class="flex items-center gap-2 font-bold whitespace-nowrap">
       <img src="/images/hansa-logo-256.png" alt="HANSA logo" class="w-10 h-10 rounded-full bg-white object-cover">
       <span>HANSA <span class="font-normal opacity-80 text-sm">Aircraft Services PLC</span></span>
     </a>
     <div class="hidden md:flex gap-1 ml-4 text-sm">
-      <a href="/stations/DAC" class="px-3 py-2 rounded hover:bg-white/10">Home</a>
+      <a href="/dashboard" class="px-3 py-2 rounded hover:bg-white/10">Home</a>
       <a href="/approvals" class="px-3 py-2 rounded hover:bg-white/10">Approvals</a>
       <a href="/stations" class="px-3 py-2 rounded hover:bg-white/10">Stations</a>
       <a href="/manuals" class="px-3 py-2 rounded hover:bg-white/10">Manuals</a>

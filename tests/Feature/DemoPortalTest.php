@@ -18,7 +18,8 @@ class DemoPortalTest extends TestCase
     {
         $this->seed();
         $this->post('/login', ['email' => 'demo@hansa.aero', 'password' => 'demo1234'])
-            ->assertRedirect('/stations');
+            ->assertRedirect('/dashboard');
+        $this->get('/dashboard')->assertOk()->assertSee('Welcome to HANSA Aircraft Services');
         $this->get('/stations/DAC/activity')
             ->assertOk()
             ->assertSee('Showing 1 to 10 of 217 entries')

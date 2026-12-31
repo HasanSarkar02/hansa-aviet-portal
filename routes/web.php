@@ -14,6 +14,7 @@ Route::get('/forgot-password', [AuthController::class, 'forgot']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::middleware('demo.auth')->group(function () {
+    Route::get('/dashboard', [StationController::class, 'dashboard']);
     Route::get('/stations', [StationController::class, 'index']);
     Route::get('/stations/{code}', [StationController::class, 'show']);
     Route::get('/approvals', fn () => app(StationController::class)->notInDemo('approvals'));
