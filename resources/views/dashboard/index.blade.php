@@ -43,7 +43,7 @@
       @else
         <button onclick="alert('Access denied. Please contact HANSA IT for access to {{ $name }}.')" class="dash-card denied rise p-5 flex flex-col items-center text-center min-h-[150px] justify-center" style="--d: {{ $i * 40 }}ms">
       @endif
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-9 h-9 opacity-90">{!! $icons[$icon] !!}</svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-9 h-9 opacity-90">{!! $icons[$icon] !!}</svg>
         <span class="font-semibold mt-3 leading-snug">{{ $name }}</span>
         @if($sub)<span class="text-xs opacity-75 mt-1 leading-snug">{{ $sub }}</span>@endif
         @if($denied)
