@@ -29,6 +29,10 @@
   }
   .glass-card { transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; cursor: pointer; }
   .glass-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(10,42,94,0.20); border-color: #0f298f; }
+  .glass-card:active, .glass-card.pressed { transform: scale(.96); box-shadow: 0 0 0 3px rgba(15,41,143,.35), 0 10px 28px rgba(15,41,143,.20); }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+  .rise { animation: rise .25s ease-out both; animation-delay: var(--d, 0ms); }
+  @media (prefers-reduced-motion: reduce) { .rise { animation: none; } .glass-card { transition: none; } }
   .glass-card.selected { background: rgba(255,255,255,0.50); border: 2px solid #0f298f; box-shadow: 0 10px 28px rgba(15,41,143,0.20); }
   .btn-primary { background: #0f298f; color: #fff; }
   .btn-primary:hover { background: #0c216f; }
@@ -70,5 +74,13 @@
   @if(session('error'))<div class="mb-4 p-3 rounded bg-red-100 text-red-900 text-sm">{{ session('error') }}</div>@endif
   @yield('content')
 </main>
+<script>
+  // Subtle station -> dashboard transition: the clicked station card gets a
+  // press highlight, and the dashboard tiles rise in staggered, 250ms, as if
+  // emerging from that card. Data is already rendered; animation only decorates it.
+  document.querySelectorAll('[data-station]').forEach(function (card) {
+    card.addEventListener('click', function () { card.classList.add('pressed'); });
+  });
+</script>
 </body>
 </html>

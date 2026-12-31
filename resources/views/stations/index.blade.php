@@ -10,7 +10,7 @@
 </div>
 <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
   @foreach($stations as $s)
-  <a href="/stations/{{ $s['code'] }}" class="glass glass-card p-5 block {{ $s['code'] === 'DAC' ? 'selected' : '' }}">
+  <a href="/stations/{{ $s['code'] }}" data-station="{{ $s['code'] }}" class="glass glass-card rise p-5 block {{ $s['code'] === 'DAC' ? 'selected' : '' }}" style="--d: {{ $loop->index * 40 }}ms">
     <div class="flex items-start justify-between">
       <span class="text-2xl font-extrabold text-navy tracking-wide">{{ $s['code'] }}</span>
       @if($s['code'] === 'DAC')<span class="text-[11px] font-bold text-white px-2 py-1 rounded-full" style="background:linear-gradient(90deg,#159a6c,#0f298f)">Selected</span>@endif
