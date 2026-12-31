@@ -18,6 +18,7 @@ Route::middleware('demo.auth')->group(function () {
     Route::get('/stations/{code}', [StationController::class, 'show']);
     Route::get('/approvals', fn () => app(StationController::class)->notInDemo('approvals'));
     Route::get('/manuals', fn () => app(StationController::class)->notInDemo('manuals'));
+    Route::get('/stations/{code}/staff', fn (string $code) => app(StationController::class)->notInDemo('staff'));
 
     Route::get('/stations/{code}/activity', [ActivityController::class, 'index']);
     Route::get('/stations/{code}/activity/export', [ActivityController::class, 'export']);
