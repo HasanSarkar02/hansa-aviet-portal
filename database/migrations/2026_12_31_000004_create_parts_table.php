@@ -1,0 +1,35 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('parts', function (Blueprint $table) {
+            $table->id();
+            $table->string('station_code', 10)->index();
+            $table->string('part_no')->index();
+            $table->string('part_description')->nullable();
+            $table->string('status')->nullable();
+            $table->integer('actual_qty')->nullable();
+            $table->integer('minimum_qty')->nullable();
+            $table->date('due_date')->nullable();
+            $table->string('position')->nullable();
+            $table->string('serial_no')->nullable();
+            $table->string('lot_batch_no')->nullable();
+            $table->string('certificate')->nullable();
+            $table->string('certificate1')->nullable();
+            $table->string('certificate2')->nullable();
+            $table->text('remarks')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('parts');
+    }
+};
