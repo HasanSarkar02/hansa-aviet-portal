@@ -57,7 +57,6 @@
   </div>
 </nav>
 @endif
-<div class="bg-amber-100/90 text-amber-900 text-xs sm:text-sm text-center px-3 py-2">Demo — sample data from the Aviet video. Not real operational data.</div>
 <main class="max-w-6xl mx-auto px-4 py-6">
   @if(session('ok'))<div class="mb-4 p-3 rounded bg-green-100 text-green-900 text-sm">{{ session('ok') }}</div>@endif
   @if(session('error'))<div class="mb-4 p-3 rounded bg-red-100 text-red-900 text-sm">{{ session('error') }}</div>@endif
