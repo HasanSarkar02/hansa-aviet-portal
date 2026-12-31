@@ -21,7 +21,7 @@
   <h1 class="flex-1 text-center text-lg md:text-xl font-bold">Dhaka Station Tools Control</h1>
   <div class="w-[190px] hidden md:block"></div>
 </div>
-<div class="bg-white border border-slate-300 mt-3">
+<div class="bg-white border border-slate-300 border-t-0">
   <form method="GET" id="tools-filter">
     <div class="flex flex-wrap items-center gap-2 px-3 py-2 border-b border-slate-300">
       <button type="button" onclick="window.print()" class="px-2 py-1 rounded border border-slate-300 bg-slate-50 text-xs">Copy</button>

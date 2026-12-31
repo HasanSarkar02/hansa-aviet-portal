@@ -64,7 +64,7 @@
   </div>
 </nav>
 @endif
-<main class="@hasSection('full_width') w-full px-3 py-4 @else max-w-6xl mx-auto px-4 py-6 @endif">
+<main class="@hasSection('full_width') w-full p-0 @else max-w-6xl mx-auto px-4 py-6 @endif">
   @if(session('ok'))<div class="mb-4 p-3 rounded bg-green-100 text-green-900 text-sm">{{ session('ok') }}</div>@endif
   @if(session('error'))<div class="mb-4 p-3 rounded bg-red-100 text-red-900 text-sm">{{ session('error') }}</div>@endif
   @yield('content')

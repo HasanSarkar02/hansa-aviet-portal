@@ -24,7 +24,7 @@
   <div class="w-[190px] hidden md:block"></div>
 </div>
 
-<div class="bg-white border border-slate-300 mt-3">
+<div class="bg-white border border-slate-300 border-t-0">
   <form method="GET" id="activity-filter">
     <div class="flex flex-wrap items-center gap-2 px-3 py-2 border-b border-slate-300">
       <button type="button" onclick="window.print()" class="px-2 py-1 rounded border border-slate-300 bg-slate-50 text-xs">Copy</button>
