@@ -6,12 +6,13 @@
 <title>@yield('title', 'HANSA Aircraft Services PLC — Station Control')</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-  body {
+  body.login-bg {
     background: linear-gradient(180deg, #7db3e8 0%, #cfe4f7 55%, #eaf3fb 100%), url('/images/bg-aircraft.jpg') center/cover fixed no-repeat;
     background-image: url('/images/bg-aircraft.jpg');
     background-size: cover; background-position: center; background-attachment: fixed;
     min-height: 100vh;
   }
+  body.app-bg { background: #e9edf2; min-height: 100vh; }
   .glass {
     background: rgba(255,255,255,0.35);
     backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
@@ -34,12 +35,18 @@
   .navy { background: #0a2a5e; }
   .text-navy { color: #0a2a5e; }
   .text-brand { color: #0f298f; }
+  table.aviet { border-collapse: collapse; width: 100%; font-size: 11px; }
+  table.aviet th { background: #1e3a8a; color: #fff; text-transform: uppercase; font-weight: 700; text-align: left; padding: 6px 6px; border: 1px solid #1e3a8a; white-space: nowrap; }
+  table.aviet th input { width: 100%; margin-top: 4px; padding: 2px 4px; font-size: 11px; color: #1c2733; border: 1px solid #cbd5e1; border-radius: 3px; text-transform: none; font-weight: 400; }
+  table.aviet td { padding: 5px 6px; border: 1px solid #d7dce3; white-space: nowrap; vertical-align: middle; }
+  table.aviet tbody tr:nth-child(even) { background: #f4f6f9; }
+  table.aviet tbody tr:hover { background: #e8eef7; }
 </style>
 </head>
-<body class="text-slate-800">
+<body class="text-slate-800 @hasSection('plain_bg') app-bg @else login-bg @endif">
 @if(session('demo_logged_in'))
 <nav class="navy text-white">
-  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center gap-4">
+  <div class="w-full px-4 h-16 flex items-center gap-4">
     <a href="/stations" class="flex items-center gap-2 font-bold whitespace-nowrap">
       <img src="/images/hansa-logo-256.png" alt="HANSA logo" class="w-10 h-10 rounded-full bg-white object-cover">
       <span>HANSA <span class="font-normal opacity-80 text-sm">Aircraft Services PLC</span></span>
@@ -57,7 +64,7 @@
   </div>
 </nav>
 @endif
-<main class="max-w-6xl mx-auto px-4 py-6">
+<main class="@hasSection('full_width') w-full px-3 py-4 @else max-w-6xl mx-auto px-4 py-6 @endif">
   @if(session('ok'))<div class="mb-4 p-3 rounded bg-green-100 text-green-900 text-sm">{{ session('ok') }}</div>@endif
   @if(session('error'))<div class="mb-4 p-3 rounded bg-red-100 text-red-900 text-sm">{{ session('error') }}</div>@endif
   @yield('content')

@@ -28,9 +28,22 @@ class ActivityController extends Controller
                     ->orWhere('sector', 'like', "%$s%");
             });
         }
+        $filters = [];
+        $filterable = ['flight_date', 'flight_number', 'operator', 'aircraft_reg', 'aircraft_type', 'sta_gmt', 'ata_gmt', 'std_gmt', 'atd_gmt', 'time_elapsed', 'oil_uplift', 'hyd_uplift', 'sector', 'defects', 'etops', 'daily_check', 'weekly_check', 'tech_log', 'extra_services', 'cs_mh', 'mex_mh', 'remarks'];
+        foreach ((array) $request->input('filter', []) as $col => $val) {
+            if (! in_array($col, $filterable, true)) continue;
+            $val = trim((string) $val);
+            if ($val === '' || strtolower($val) === 'all') continue;
+            $filters[$col] = $val;
+            if ($col === 'flight_date') {
+                $q->whereDate('flight_date', $val);
+            } else {
+                $q->where($col, 'like', "%$val%");
+            }
+        }
         $rows = $q->orderBy('flight_date', 'desc')->orderBy('id', 'desc')->paginate(10)->withQueryString();
 
-        return view('activity.index', ['station' => $station, 'rows' => $rows, 'q' => $request->input('q')]);
+        return view('activity.index', ['station' => $station, 'rows' => $rows, 'q' => $request->input('q'), 'filters' => $filters]);
     }
 
     public function export(string $code)
